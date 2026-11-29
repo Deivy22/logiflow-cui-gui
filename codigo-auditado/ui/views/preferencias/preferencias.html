@@ -1,0 +1,183 @@
+<section class="pref-page" aria-labelledby="pref-title">
+  <header class="pref-header">
+    <div class="flex items-center justify-between gap-3 flex-wrap">
+      <div>
+        <span class="lf-badge lf-badge-ai">Ergonomía Cognitiva y Visual</span>
+        <h1 id="pref-title" class="pref-title">Preferencias de IA y Accesibilidad</h1>
+        <p class="pref-subtitle">
+          Cada ajuste se aplica de inmediato en toda la plataforma y se guarda automáticamente en tu navegador.
+        </p>
+      </div>
+      <span id="pref-save-indicator" class="lf-badge lf-badge-ok" role="status" aria-live="polite">
+        Guardado automático activo
+      </span>
+    </div>
+  </header>
+
+  <!-- Tarjeta 1: Inferencia Activa y Asistente IA -->
+  <section class="lf-card pref-card" aria-labelledby="pref-ai-heading">
+    <div class="pref-card-head">
+      <span id="pref-ai-icon" class="pref-icon-box pref-icon-ai" aria-hidden="true"></span>
+      <div>
+        <h2 id="pref-ai-heading" class="pref-card-title">Inferencia Activa y Asistente IA</h2>
+        <p class="pref-card-desc">
+          Controla cuánta iniciativa toma el sistema según tu perfil operativo para equilibrar asistencia y baja carga cognitiva.
+        </p>
+      </div>
+    </div>
+
+    <div class="pref-group">
+      <div class="pref-group-label" id="proactivity-label">Nivel de proactividad de Inferencia Activa</div>
+      <div class="pref-option-grid" role="radiogroup" aria-labelledby="proactivity-label">
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="aiProactivity" data-pref-val="pasivo" aria-checked="false">
+          <span class="pref-option-title">Pasivo</span>
+          <span class="pref-option-hint">Sin banners proactivos; responde solo cuando le consultas.</span>
+        </button>
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="aiProactivity" data-pref-val="sugerido" aria-checked="false">
+          <span class="pref-option-title">Sugerido</span>
+          <span class="pref-option-hint">Observaciones suaves y chips contextuales sin automatismos.</span>
+        </button>
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="aiProactivity" data-pref-val="proactivo" aria-checked="false">
+          <span class="pref-option-title">Proactivo</span>
+          <span class="pref-option-hint">Anticipa quiebres, desvíos OTIF y propone acciones de un clic.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pref-toggles-list">
+      <label class="pref-toggle-row" for="pref-auto-sync">
+        <div>
+          <div class="pref-toggle-title">Sincronización automática CUI ↔ GUI</div>
+          <div class="pref-toggle-desc">
+            Refleja en tiempo real tus selecciones en KPIs, barras y filas dentro del contexto del Asistente IA.
+          </div>
+        </div>
+        <span class="pref-switch">
+          <input id="pref-auto-sync" type="checkbox" data-pref-toggle="autoSyncCuiGui" />
+          <span class="pref-switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <label class="pref-toggle-row" for="pref-context-memory">
+        <div>
+          <div class="pref-toggle-title">Memoria contextual entre pantallas</div>
+          <div class="pref-toggle-desc">
+            Conserva el historial del Asistente IA y la entidad enfocada al navegar entre Análisis, Stock, Proveedores e Incidencias.
+          </div>
+        </div>
+        <span class="pref-switch">
+          <input id="pref-context-memory" type="checkbox" data-pref-toggle="contextualMemory" />
+          <span class="pref-switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="pref-card-footer">
+      <button type="button" id="pref-clear-chat" class="lf-btn lf-btn-ghost text-xs">
+        Reiniciar historial del chat
+      </button>
+      <button type="button" id="pref-reset-demo" class="lf-btn lf-btn-ghost text-xs">
+        Restaurar todos los datos demo
+      </button>
+    </div>
+  </section>
+
+  <!-- Tarjeta 2: Accesibilidad y Confort Visual -->
+  <section class="lf-card pref-card" aria-labelledby="pref-a11y-heading">
+    <div class="pref-card-head">
+      <span id="pref-a11y-icon" class="pref-icon-box pref-icon-a11y" aria-hidden="true"></span>
+      <div>
+        <h2 id="pref-a11y-heading" class="pref-card-title">Accesibilidad y Confort Visual</h2>
+        <p class="pref-card-desc">
+          Ajustes de ergonomía visual compatibles con WCAG 2.1 AA que adaptan superficies, tipografía y gráficos en vivo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Modo de contraste -->
+    <div class="pref-group">
+      <div class="pref-group-label" id="contrast-label">Esquema cromático y contraste</div>
+      <div class="pref-option-grid" role="radiogroup" aria-labelledby="contrast-label">
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="contrastMode" data-pref-val="pastel" aria-checked="false">
+          <div class="pref-swatches" aria-hidden="true">
+            <span style="background: #86C5A9;"></span>
+            <span style="background: #E6B96E;"></span>
+            <span style="background: #E08989;"></span>
+          </div>
+          <span class="pref-option-title">Pastel Estándar</span>
+          <span class="pref-option-hint">Tonos suaves de baja fatiga visual con contraste WCAG AA.</span>
+        </button>
+
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="contrastMode" data-pref-val="alto-contraste" aria-checked="false">
+          <div class="pref-swatches" aria-hidden="true">
+            <span style="background: #165B40;"></span>
+            <span style="background: #875505;"></span>
+            <span style="background: #991F1F;"></span>
+          </div>
+          <span class="pref-option-title">Alto Contraste</span>
+          <span class="pref-option-hint">Bordes nítidos y tintas profundas de legibilidad reforzada.</span>
+        </button>
+
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="contrastMode" data-pref-val="daltonismo" aria-checked="false">
+          <div class="pref-swatches" aria-hidden="true">
+            <span style="background: #1D6FA8;"></span>
+            <span style="background: #E6A825;"></span>
+            <span style="background: #A83279;"></span>
+          </div>
+          <span class="pref-option-title">Daltonismo Seguro</span>
+          <span class="pref-option-hint">Paleta azul / ámbar / magenta sin ambigüedad rojo-verde.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Escala tipográfica -->
+    <div class="pref-group">
+      <div class="pref-group-label" id="font-label">Escala tipográfica</div>
+      <div class="pref-option-grid" role="radiogroup" aria-labelledby="font-label">
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="fontScale" data-pref-val="normal" aria-checked="false">
+          <span class="pref-option-title">Normal (100%)</span>
+          <span class="pref-option-hint">Base 16 px equilibrada para escritorio.</span>
+        </button>
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="fontScale" data-pref-val="grande" aria-checked="false">
+          <span class="pref-option-title">Grande (110%)</span>
+          <span class="pref-option-hint">Lectura cómoda a distancia media.</span>
+        </button>
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="fontScale" data-pref-val="xl" aria-checked="false">
+          <span class="pref-option-title">Extra Grande (118%)</span>
+          <span class="pref-option-hint">Máxima legibilidad en jornadas largas.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Densidad de interfaz -->
+    <div class="pref-group">
+      <div class="pref-group-label" id="density-label">Densidad de información</div>
+      <div class="pref-option-grid pref-option-two" role="radiogroup" aria-labelledby="density-label">
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="density" data-pref-val="comoda" aria-checked="false">
+          <span class="pref-option-title">Cómoda (Recomendada)</span>
+          <span class="pref-option-hint">Mayor aire visual entre tarjetas y celdas para reducir carga cognitiva.</span>
+        </button>
+        <button type="button" class="pref-option-card" role="radio" data-pref-key="density" data-pref-val="compacta" aria-checked="false">
+          <span class="pref-option-title">Compacta</span>
+          <span class="pref-option-hint">Muestra más filas por pantalla sin perder legibilidad.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Reducción de animaciones -->
+    <div class="pref-toggles-list">
+      <label class="pref-toggle-row" for="pref-reduce-motion">
+        <div>
+          <div class="pref-toggle-title">Reducción de animaciones y transiciones</div>
+          <div class="pref-toggle-desc">
+            Desactiva desplazamientos suaves y animaciones de gráficos para mayor confort vestibular.
+          </div>
+        </div>
+        <span class="pref-switch">
+          <input id="pref-reduce-motion" type="checkbox" data-pref-toggle="reduceMotion" />
+          <span class="pref-switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,22 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Variables de entorno y credenciales locales
+.env
+.env.*
+
+# Logs y cachés temporales
+*.log
+npm-debug.log*
+.cache/
+.vercel/
+node_modules/

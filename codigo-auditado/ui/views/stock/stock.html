@@ -1,0 +1,88 @@
+<section class="stock-page" id="stock-root" aria-labelledby="stock-title">
+  <!-- Cabecera limpia + botón discreto de Asistente IA -->
+  <header class="lf-card stock-header">
+    <div class="stock-header-top">
+      <div class="min-w-0">
+        <span class="lf-badge lf-badge-info">Inventario en Tiempo Real</span>
+        <h1 id="stock-title" class="stock-title">Control de Stock e Inventario</h1>
+        <p class="stock-subtitle">
+          Selecciona cualquier SKU para abrir su panel lateral de detalle, trazabilidad y reposición inmediata.
+        </p>
+      </div>
+
+      <button type="button" id="stock-open-cui-btn" class="lf-btn lf-btn-ai text-xs shrink-0"
+              aria-expanded="false" aria-controls="stock-cui-drawer">
+        <span id="stock-cui-icon" aria-hidden="true"></span>
+        <span>Asistente IA</span>
+      </button>
+    </div>
+
+    <!-- Buscador limpio + píldoras de filtro rápido -->
+    <div class="stock-controls">
+      <div class="stock-search-wrap">
+        <label for="stock-search-input" class="sr-only">Buscar por SKU, nombre, pasillo o proveedor</label>
+        <span id="stock-search-icon" class="stock-search-icon" aria-hidden="true"></span>
+        <input id="stock-search-input" type="search" class="lf-input stock-search-input"
+               placeholder="Buscar por SKU, producto, zona o proveedor…" />
+      </div>
+
+      <div class="stock-pills-group" role="group" aria-label="Filtros rápidos de disponibilidad">
+        <button type="button" class="stock-filter-pill" data-stock-filter="todos" aria-pressed="true">
+          <span>Todos</span>
+          <span class="stock-pill-count" data-count-for="todos">0</span>
+        </button>
+        <button type="button" class="stock-filter-pill stock-pill-crit" data-stock-filter="critico" aria-pressed="false">
+          <span>Quiebre de stock</span>
+          <span class="stock-pill-count" data-count-for="critico">0</span>
+        </button>
+        <button type="button" class="stock-filter-pill stock-pill-warn" data-stock-filter="alerta" aria-pressed="false">
+          <span>Bajo stock</span>
+          <span class="stock-pill-count" data-count-for="alerta">0</span>
+        </button>
+        <button type="button" class="stock-filter-pill stock-pill-ok" data-stock-filter="optimo" aria-pressed="false">
+          <span>Óptimo</span>
+          <span class="stock-pill-count" data-count-for="optimo">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabla responsiva de inventario -->
+  <section class="lf-card stock-table-card" aria-labelledby="stock-table-caption">
+    <div class="stock-table-meta">
+      <h2 id="stock-table-caption" class="stock-table-heading">Catálogo de Referencias</h2>
+      <span id="stock-result-summary" class="text-xs" style="color: var(--ink-muted);"></span>
+    </div>
+
+    <div class="lf-table-wrap">
+      <table class="lf-table stock-table">
+        <thead>
+          <tr>
+            <th scope="col">SKU y Producto</th>
+            <th scope="col">Ubicación</th>
+            <th scope="col">Nivel de Existencias</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="text-right">Detalle</th>
+          </tr>
+        </thead>
+        <tbody id="stock-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Drawer discreto del Asistente IA accesible desde Control de Stock -->
+  <div id="stock-cui-backdrop" class="stock-cui-backdrop" hidden></div>
+  <aside id="stock-cui-drawer" class="stock-cui-drawer" role="dialog" aria-modal="true"
+         aria-label="Asistente IA de Inventario" hidden>
+    <div class="stock-cui-drawer-bar">
+      <span class="text-xs font-semibold" style="color: var(--ai-ink);">Asistente IA · Contexto de Stock</span>
+      <button type="button" id="stock-close-cui-btn" class="lf-btn lf-btn-ghost text-xs"
+              style="padding: 0.3rem 0.55rem;" aria-label="Cerrar asistente IA">
+        <span id="stock-cui-close-icon" aria-hidden="true"></span>
+        <span>Cerrar</span>
+      </button>
+    </div>
+    <div id="stock-cui-mount" class="stock-cui-mount"></div>
+  </aside>
+</section>

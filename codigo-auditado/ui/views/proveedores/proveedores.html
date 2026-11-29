@@ -1,0 +1,82 @@
+<section class="prov-page" id="prov-root" aria-labelledby="prov-title">
+  <!-- Cabecera con selector de periodo y botón discreto de Asistente IA -->
+  <header class="lf-card prov-header">
+    <div class="prov-header-top">
+      <div class="min-w-0">
+        <span class="lf-badge lf-badge-info">Evaluación de Socios Logísticos</span>
+        <h1 id="prov-title" class="prov-title">Desempeño de Proveedores</h1>
+        <p class="prov-subtitle">
+          Seguimiento de cumplimiento OTIF, retrasos en entrega y riesgo operativo vinculado a tus SKUs.
+        </p>
+      </div>
+
+      <div class="prov-header-actions">
+        <div class="prov-period-wrap">
+          <label for="prov-period-select" class="text-xs font-semibold" style="color: var(--ink-muted);">Periodo:</label>
+          <select id="prov-period-select" class="lf-select prov-period-select" aria-label="Seleccionar periodo de evaluación">
+            <option value="30d">Últimos 30 días</option>
+            <option value="90d">Último trimestre (90d)</option>
+            <option value="anual">Acumulado anual</option>
+          </select>
+        </div>
+
+        <button type="button" id="prov-open-cui-btn" class="lf-btn lf-btn-ai text-xs shrink-0"
+                aria-expanded="false" aria-controls="prov-cui-drawer">
+          <span id="prov-cui-icon" aria-hidden="true"></span>
+          <span>Asistente IA</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3 Tarjetas KPI -->
+  <section class="prov-kpi-grid" id="prov-kpi-grid" aria-label="Indicadores globales de proveedores"></section>
+
+  <!-- Grid responsivo: 2 columnas en Desktop, 1 en Tablet/Mobile -->
+  <div class="prov-main-grid">
+    <!-- Columna 1: Gráfico horizontal limpio en tonos pastel -->
+    <section class="lf-card prov-chart-card" aria-labelledby="prov-chart-title">
+      <div class="prov-card-head">
+        <div>
+          <h2 id="prov-chart-title" class="prov-section-title">Días de Retraso Promedio por Proveedor</h2>
+          <p id="prov-chart-subtitle" class="prov-section-caption">
+            Pulsa cualquier barra para sincronizar el proveedor con el Asistente IA.
+          </p>
+        </div>
+        <span id="prov-period-badge" class="lf-badge lf-badge-info">30 días</span>
+      </div>
+
+      <div class="prov-chart-box">
+        <canvas id="prov-delay-chart" aria-label="Gráfico horizontal de días de retraso por proveedor"></canvas>
+      </div>
+
+      <p class="prov-chart-footnote">
+        Umbral recomendado de LogiFlow: <strong>&le; 3.0 días</strong> de tiempo de entrega y <strong>&ge; 90% OTIF</strong>.
+      </p>
+    </section>
+
+    <!-- Columna 2: Tarjetas de proveedores con badge de riesgo y acceso a sus SKUs -->
+    <section class="prov-cards-section" aria-labelledby="prov-list-title">
+      <div class="prov-list-head">
+        <h2 id="prov-list-title" class="prov-section-title">Directorio y Riesgo Operativo</h2>
+        <span id="prov-list-count" class="text-xs" style="color: var(--ink-muted);"></span>
+      </div>
+      <div id="prov-cards-list" class="prov-cards-list"></div>
+    </section>
+  </div>
+
+  <!-- Drawer discreto del Asistente IA -->
+  <div id="prov-cui-backdrop" class="prov-cui-backdrop" hidden></div>
+  <aside id="prov-cui-drawer" class="prov-cui-drawer" role="dialog" aria-modal="true"
+         aria-label="Asistente IA de Proveedores" hidden>
+    <div class="prov-cui-drawer-bar">
+      <span class="text-xs font-semibold" style="color: var(--ai-ink);">Asistente IA · Contexto de Proveedores</span>
+      <button type="button" id="prov-close-cui-btn" class="lf-btn lf-btn-ghost text-xs"
+              style="padding: 0.3rem 0.55rem;" aria-label="Cerrar asistente IA">
+        <span id="prov-cui-close-icon" aria-hidden="true"></span>
+        <span>Cerrar</span>
+      </button>
+    </div>
+    <div id="prov-cui-mount" class="prov-cui-mount"></div>
+  </aside>
+</section>

@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Vista: Desempeño de Proveedores (Pantalla 4)
+   3 KPIs + Grid responsivo (2 columnas Desktop, 1 Mobile) con gráfico horizontal
+   ========================================================================== */
+
+.prov-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap);
+}
+
+.prov-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.prov-title {
+  margin: 0.45rem 0 0.15rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.prov-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.prov-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.prov-period-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.prov-period-select {
+  width: auto;
+  min-width: 11rem;
+  padding: 0.44rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+/* 3 Tarjetas KPI */
+.prov-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap);
+}
+
+.prov-kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-card);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.prov-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.prov-kpi-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.prov-kpi-hint {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Grid principal 2 columnas Desktop -> 1 Mobile */
+.prov-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-gap);
+  align-items: start;
+}
+
+.prov-chart-card {
+  position: sticky;
+  top: calc(var(--topbar-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.prov-card-head,
+.prov-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.prov-section-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.prov-section-caption {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.prov-chart-box {
+  position: relative;
+  height: 18.5rem;
+  width: 100%;
+}
+
+.prov-chart-footnote {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prov-cards-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.prov-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.prov-item-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.05rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--duration-fast) var(--ease-calm);
+}
+
+.prov-item-card.is-focused {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.prov-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.prov-metric-pill {
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.prov-metric-k {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.prov-metric-v {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.prov-sku-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prov-sku-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-calm);
+}
+
+.prov-sku-chip:hover {
+  background: var(--accent-bg-hover);
+}
+
+/* Drawer CUI bajo demanda */
+.prov-cui-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(2px);
+}
+
+.prov-cui-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 55;
+  width: min(26rem, 100vw);
+  height: 100vh;
+  background: var(--bg-canvas);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-drawer);
+}
+
+.prov-cui-drawer[hidden] {
+  display: none;
+}
+
+.prov-cui-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem;
+}
+
+.prov-cui-mount {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.prov-cui-mount .lf-cui-panel {
+  width: 100%;
+  max-height: none;
+  min-height: 0;
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .prov-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prov-chart-card {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .prov-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prov-metrics-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

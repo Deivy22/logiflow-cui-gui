@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Vista: Incidencias de Bodega (Gafas AR) (Pantalla 5)
+   Feed limpio no intrusivo, telemetría AR clara y acciones directas a SKU
+   ========================================================================== */
+
+.inc-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap);
+}
+
+.inc-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.inc-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.inc-ar-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.inc-title {
+  margin: 0.45rem 0 0.15rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.inc-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  max-width: 48rem;
+}
+
+.inc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.inc-filters-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.inc-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-calm);
+}
+
+.inc-filter-pill:hover {
+  background: var(--bg-subtle);
+}
+
+.inc-filter-pill[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.inc-pill-crit[aria-pressed="true"] {
+  background: var(--crit-bg);
+  border-color: var(--crit-border);
+  color: var(--crit-ink);
+}
+
+.inc-pill-warn[aria-pressed="true"] {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.inc-pill-ok[aria-pressed="true"] {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+.inc-pill-count {
+  font-size: 0.7rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+/* Feed de tarjetas AR */
+.inc-feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap);
+}
+
+.inc-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-card);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: border-color var(--duration-fast) var(--ease-calm),
+              background-color var(--duration-fast) var(--ease-calm);
+}
+
+.inc-card.is-new-ar {
+  border-color: var(--ai-solid);
+  background: var(--ai-bg-soft);
+}
+
+.inc-card.is-resolved {
+  opacity: 0.84;
+}
+
+.inc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.inc-card-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.inc-card-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.inc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+}
+
+.inc-meta-label {
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+}
+
+.inc-meta-value {
+  color: var(--ink-primary);
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+.inc-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Drawer CUI bajo demanda */
+.inc-cui-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(2px);
+}
+
+.inc-cui-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 55;
+  width: min(26rem, 100vw);
+  height: 100vh;
+  background: var(--bg-canvas);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-drawer);
+}
+
+.inc-cui-drawer[hidden] {
+  display: none;
+}
+
+.inc-cui-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem;
+}
+
+.inc-cui-mount {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.inc-cui-mount .lf-cui-panel {
+  width: 100%;
+  max-height: none;
+  min-height: 0;
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .inc-feed {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .inc-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

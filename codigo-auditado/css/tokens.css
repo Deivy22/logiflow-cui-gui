@@ -1,0 +1,207 @@
+/* ==========================================================================
+   LogiFlow S.A. — Sistema de Tokens de Diseño (Paleta Pastel & WCAG AA)
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Superficies neutras pastel (baja fatiga ocular) */
+  --bg-canvas: #F6F8FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFF3F9;
+  --bg-sidebar: #F2F5FA;
+  --bg-elevated: #FFFFFF;
+
+  /* Bordes suaves */
+  --border-subtle: #E1E7F0;
+  --border-strong: #CBD5E4;
+
+  /* Tintas con contraste WCAG AA (>= 4.5:1 sobre superficies claras) */
+  --ink-primary: #1E293B;
+  --ink-secondary: #475569;
+  --ink-muted: #58667A;
+  --ink-on-solid: #FFFFFF;
+
+  /* Acento principal (Azul lavanda pastel) */
+  --accent-bg: #E7EFFC;
+  --accent-bg-hover: #DAE6FA;
+  --accent-border: #C2D5F6;
+  --accent-solid: #4768A8;
+  --accent-solid-hover: #3B5891;
+  --accent-ink: #223B6B;
+
+  /* IA / CUI (Lavanda suave) */
+  --ai-bg: #F0ECFB;
+  --ai-bg-soft: #F8F6FE;
+  --ai-border: #D6CBF5;
+  --ai-solid: #654EA8;
+  --ai-ink: #3B2873;
+
+  /* Semántica: Óptimo / Saludable (Menta pastel) */
+  --ok-bg: #E5F5EE;
+  --ok-border: #B7E2CF;
+  --ok-solid: #2C7E5E;
+  --ok-ink: #164D38;
+
+  /* Semántica: Alerta / Atención (Arena ámbar pastel) */
+  --warn-bg: #FCF2DC;
+  --warn-border: #EED39B;
+  --warn-solid: #A87018;
+  --warn-ink: #643F06;
+
+  /* Semántica: Crítico / Urgente (Coral suave) */
+  --crit-bg: #FBE9E9;
+  --crit-border: #F0C0C0;
+  --crit-solid: #BD4646;
+  --crit-ink: #781E1E;
+
+  /* Paleta para gráficas (Chart.js lee estas variables dinámicamente) */
+  --chart-1: #7B9ED9;
+  --chart-2: #86C5A9;
+  --chart-3: #E6B96E;
+  --chart-4: #E08989;
+  --chart-5: #A592D6;
+  --chart-grid: rgba(148, 163, 184, 0.24);
+
+  /* Sombras difusas (sin estridencia) */
+  --shadow-xs: 0 1px 2px rgba(30, 41, 59, 0.05);
+  --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.06);
+  --shadow-md: 0 8px 24px rgba(30, 41, 59, 0.09);
+  --shadow-drawer: -8px 0 32px rgba(30, 41, 59, 0.14);
+
+  /* Radios y espaciado adaptativo */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  --space-card: 1.25rem;
+  --space-gap: 1.125rem;
+  --space-cell-y: 0.75rem;
+  --space-cell-x: 0.875rem;
+
+  /* Dimensiones del Shell */
+  --sidebar-width: 15.75rem;
+  --topbar-height: 4rem;
+
+  /* Transiciones suaves */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+
+  /* Foco visible WCAG */
+  --focus-ring: 0 0 0 3px rgba(71, 104, 168, 0.35);
+}
+
+/* ==========================================================================
+   Escalas tipográficas accesibles (gestionadas por a11yManager.js)
+   ========================================================================== */
+html[data-font-scale="normal"] {
+  font-size: 16px;
+}
+
+html[data-font-scale="grande"] {
+  font-size: 17.5px;
+}
+
+html[data-font-scale="xl"] {
+  font-size: 19px;
+}
+
+/* ==========================================================================
+   Densidad de información (carga cognitiva)
+   ========================================================================== */
+html[data-density="compacta"] {
+  --space-card: 0.9rem;
+  --space-gap: 0.8rem;
+  --space-cell-y: 0.5rem;
+  --space-cell-x: 0.65rem;
+}
+
+html[data-density="comoda"] {
+  --space-card: 1.25rem;
+  --space-gap: 1.125rem;
+  --space-cell-y: 0.75rem;
+  --space-cell-x: 0.875rem;
+}
+
+/* ==========================================================================
+   Modo Alto Contraste (mantiene armonía pastel con contraste reforzado AAA)
+   ========================================================================== */
+html[data-contrast="alto-contraste"] {
+  --bg-canvas: #F3F5F8;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E5EAF2;
+  --bg-sidebar: #EBF0F7;
+
+  --border-subtle: #94A3B8;
+  --border-strong: #475569;
+
+  --ink-primary: #0F172A;
+  --ink-secondary: #1E293B;
+  --ink-muted: #334155;
+
+  --accent-bg: #DCE8FD;
+  --accent-border: #3B5FA3;
+  --accent-solid: #244687;
+  --accent-solid-hover: #1A356B;
+  --accent-ink: #112652;
+
+  --ai-bg: #E7DFFC;
+  --ai-border: #553C9A;
+  --ai-solid: #482E8F;
+  --ai-ink: #271557;
+
+  --ok-bg: #D4F1E3;
+  --ok-border: #1D6E4E;
+  --ok-solid: #165B40;
+  --ok-ink: #0B3826;
+
+  --warn-bg: #FCE9BD;
+  --warn-border: #966008;
+  --warn-solid: #875505;
+  --warn-ink: #4A2D00;
+
+  --crit-bg: #FAD5D5;
+  --crit-border: #A82828;
+  --crit-solid: #991F1F;
+  --crit-ink: #570D0D;
+
+  --chart-1: #2F5AA8;
+  --chart-2: #1D7A56;
+  --chart-3: #B57409;
+  --chart-4: #B52A2A;
+  --chart-5: #5E40A8;
+  --chart-grid: rgba(51, 65, 85, 0.28);
+
+  --focus-ring: 0 0 0 3px rgba(36, 70, 135, 0.55);
+}
+
+/* ==========================================================================
+   Modo Amigable para Daltonismo (Paleta segura azul / ámbar / magenta-vermilion)
+   Evita depender de la diferenciación rojo-verde
+   ========================================================================== */
+html[data-contrast="daltonismo"] {
+  --ok-bg: #E3F1FC;
+  --ok-border: #9BC7EE;
+  --ok-solid: #1D6FA8;
+  --ok-ink: #0F4066;
+
+  --warn-bg: #FDF4D7;
+  --warn-border: #E8CA72;
+  --warn-solid: #9E740B;
+  --warn-ink: #593F00;
+
+  --crit-bg: #F9E6F2;
+  --crit-border: #E4A8CE;
+  --crit-solid: #A83279;
+  --crit-ink: #631343;
+
+  --chart-1: #3B82C4;
+  --chart-2: #E6A825;
+  --chart-3: #C24D8E;
+  --chart-4: #56B4E9;
+  --chart-5: #785EF0;
+}

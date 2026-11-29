@@ -1,0 +1,71 @@
+<section class="inc-page" id="inc-root" aria-labelledby="inc-title">
+  <!-- Cabecera AR + botón discreto Simular alerta AR + Asistente IA -->
+  <header class="lf-card inc-header">
+    <div class="inc-header-top">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="lf-badge lf-badge-ok inc-ar-sync-badge">
+            <span id="inc-ar-badge-icon" aria-hidden="true"></span>
+            <span>Sincronizado con Gafas AR</span>
+          </span>
+          <span id="inc-live-status" class="text-xs" style="color: var(--ink-muted);" role="status" aria-live="polite"></span>
+        </div>
+        <h1 id="inc-title" class="inc-title">Incidencias de Bodega en Tiempo Real</h1>
+        <p class="inc-subtitle">
+          Reportes recibidos directamente desde visores de realidad aumentada en piso. Gestiona su estado o inspecciona el SKU afectado sin salir del flujo.
+        </p>
+      </div>
+
+      <div class="inc-header-actions">
+        <button type="button" id="inc-simulate-btn" class="lf-btn lf-btn-soft text-xs">
+          <span id="inc-sim-icon" aria-hidden="true"></span>
+          <span>Simular alerta AR</span>
+        </button>
+
+        <button type="button" id="inc-open-cui-btn" class="lf-btn lf-btn-ai text-xs"
+                aria-expanded="false" aria-controls="inc-cui-drawer">
+          <span id="inc-cui-icon" aria-hidden="true"></span>
+          <span>Asistente IA</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtros discretos por estado del feed -->
+    <div class="inc-filters-bar" role="group" aria-label="Filtrar incidencias por estado">
+      <button type="button" class="inc-filter-pill" data-inc-filter="todas" aria-pressed="true">
+        <span>Todas</span>
+        <span class="inc-pill-count" data-inc-count="todas">0</span>
+      </button>
+      <button type="button" class="inc-filter-pill inc-pill-crit" data-inc-filter="pendiente" aria-pressed="false">
+        <span>Pendientes</span>
+        <span class="inc-pill-count" data-inc-count="pendiente">0</span>
+      </button>
+      <button type="button" class="inc-filter-pill inc-pill-warn" data-inc-filter="en_revision" aria-pressed="false">
+        <span>En revisión</span>
+        <span class="inc-pill-count" data-inc-count="en_revision">0</span>
+      </button>
+      <button type="button" class="inc-filter-pill inc-pill-ok" data-inc-filter="resuelta" aria-pressed="false">
+        <span>Resueltas</span>
+        <span class="inc-pill-count" data-inc-count="resuelta">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Feed de tarjetas de incidencias AR -->
+  <section class="inc-feed" id="inc-feed-list" aria-label="Listado de reportes AR"></section>
+
+  <!-- Drawer discreto del Asistente IA -->
+  <div id="inc-cui-backdrop" class="inc-cui-backdrop" hidden></div>
+  <aside id="inc-cui-drawer" class="inc-cui-drawer" role="dialog" aria-modal="true"
+         aria-label="Asistente IA de Incidencias AR" hidden>
+    <div class="inc-cui-drawer-bar">
+      <span class="text-xs font-semibold" style="color: var(--ai-ink);">Asistente IA · Contexto de Bodega AR</span>
+      <button type="button" id="inc-close-cui-btn" class="lf-btn lf-btn-ghost text-xs"
+              style="padding: 0.3rem 0.55rem;" aria-label="Cerrar asistente IA">
+        <span id="inc-cui-close-icon" aria-hidden="true"></span>
+        <span>Cerrar</span>
+      </button>
+    </div>
+    <div id="inc-cui-mount" class="inc-cui-mount"></div>
+  </aside>
+</section>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" data-contrast="pastel" data-font-scale="normal" data-density="comoda" data-reduce-motion="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LogiFlow S.A. — Plataforma logística multimodal (GUI + CUI) de baja carga cognitiva con Inferencia Activa." />
+  <title>LogiFlow S.A. · Inteligencia Logística Multimodal</title>
+
+  <!-- Tipografía legible de baja fatiga visual -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (autónomo, sin compilación) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN para visualizaciones analíticas interactivas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+
+  <!-- Estilos base y sistema de diseño pastel accesible -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/global.css" />
+
+  <!-- Hoja de estilos dinámica de la vista activa (gestionada por core/router.js) -->
+  <link id="view-stylesheet" rel="stylesheet" href="" />
+</head>
+<body class="lf-body">
+  <!-- Enlace de salto para accesibilidad por teclado (WCAG 2.1 AA) -->
+  <a href="#main-content" class="lf-skip-link">Saltar al contenido principal</a>
+
+  <!-- Región ARIA Live para anuncios no intrusivos a lectores de pantalla -->
+  <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Contenedor raíz del Shell de aplicación -->
+  <div id="app-shell" class="lf-shell" data-layout="app">
+    <!-- Navegación y cabecera inyectadas por ui/components/appShell.js -->
+    <aside id="shell-sidebar" class="lf-sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Backdrop táctil para menú móvil/tablet -->
+    <div id="shell-backdrop" class="lf-backdrop" hidden></div>
+
+    <div class="lf-main-column">
+      <header id="shell-topbar" class="lf-topbar" aria-label="Barra superior de contexto"></header>
+
+      <!-- Punto de montaje donde core/router.js inyecta el HTML de cada vista -->
+      <main id="main-content" class="lf-main" tabindex="-1">
+        <div id="view-container" class="lf-view-container">
+          <div class="lf-loading-state" role="status">
+            <span class="lf-spinner" aria-hidden="true"></span>
+            <span>Cargando espacio de trabajo LogiFlow…</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Portal global para el Drawer deslizable de detalle SKU (ui/components/stockDrawer.js) -->
+  <div id="drawer-root" aria-live="polite"></div>
+
+  <!-- Punto de entrada modular ES6 -->
+  <script type="module" src="./core/app.js"></script>
+</body>
+</html>

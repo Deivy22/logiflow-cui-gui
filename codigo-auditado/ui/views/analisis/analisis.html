@@ -1,0 +1,105 @@
+<section class="analisis-layout" id="analisis-root" aria-label="Espacio de Análisis Multimodal">
+  <!-- Columna GUI (70% en Desktop, 100% en Tablet/Mobile) -->
+  <div class="analisis-gui">
+    <!-- Cabecera contextual + Píldoras de filtro activo + Botón CUI móvil -->
+    <header class="analisis-header lf-card">
+      <div class="analisis-header-top">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="lf-badge lf-badge-ai">Multimodal · 70% GUI / 30% CUI</span>
+            <span id="analisis-role-pill" class="lf-badge lf-badge-info"></span>
+          </div>
+          <h1 class="analisis-title">Panel Operativo Sincronizado</h1>
+          <p class="analisis-subtitle">
+            Haz clic en un KPI, barra del gráfico o fila para sincronizar el contexto con el Asistente IA.
+          </p>
+        </div>
+
+        <button type="button" id="analisis-open-cui-btn" class="lf-btn lf-btn-ai analisis-cui-mobile-trigger"
+                aria-expanded="false" aria-controls="analisis-cui-column">
+          <span id="analisis-cui-btn-icon" aria-hidden="true"></span>
+          <span>Asistente IA</span>
+        </button>
+      </div>
+
+      <!-- Píldoras de filtros activos (Principio multimodal 1: visibilidad del estado compartido) -->
+      <div id="analisis-filter-pills" class="analisis-filter-bar" aria-label="Filtros activos sincronizados"></div>
+    </header>
+
+    <!-- Banner discreto de Inferencia Activa (oculto en modo pasivo) -->
+    <div id="analisis-insight-banner" class="analisis-insight" hidden role="region" aria-label="Sugerencia de Inferencia Activa"></div>
+
+    <!-- 3 Tarjetas KPI adaptadas al rol (Principio multimodal 2) -->
+    <section class="analisis-kpi-grid" id="analisis-kpi-grid" aria-label="Indicadores clave prioritarios"></section>
+
+    <!-- Gráfico de barras pastel interactivo (Principio multimodal 3) -->
+    <section class="lf-card analisis-chart-card" aria-labelledby="analisis-chart-heading">
+      <div class="analisis-section-head">
+        <div>
+          <h2 id="analisis-chart-heading" class="analisis-section-title">Nivel de Stock vs. Mínimo</h2>
+          <p id="analisis-chart-caption" class="analisis-section-caption">
+            Pulsa cualquier barra para enfocar ese elemento en el Asistente IA.
+          </p>
+        </div>
+
+        <div class="analisis-metric-tabs" role="tablist" aria-label="Métrica del gráfico">
+          <button type="button" role="tab" class="analisis-tab-btn" data-chart-metric="stock">Stock</button>
+          <button type="button" role="tab" class="analisis-tab-btn" data-chart-metric="otif">OTIF</button>
+          <button type="button" role="tab" class="analisis-tab-btn" data-chart-metric="categorias">Categorías</button>
+        </div>
+      </div>
+
+      <div class="analisis-chart-box">
+        <canvas id="analisis-main-chart" aria-label="Gráfico interactivo de métricas logísticas"></canvas>
+      </div>
+    </section>
+
+    <!-- Tabla minimalista sincronizada (Principio multimodal 4) -->
+    <section class="lf-card analisis-table-card" aria-labelledby="analisis-table-heading">
+      <div class="analisis-section-head">
+        <div>
+          <h2 id="analisis-table-heading" class="analisis-section-title">Referencias en Seguimiento</h2>
+          <p id="analisis-table-count" class="analisis-section-caption"></p>
+        </div>
+
+        <div class="analisis-quick-filters" role="group" aria-label="Filtro rápido de estado">
+          <button type="button" class="analisis-pill-filter" data-status-filter="todos">Todos</button>
+          <button type="button" class="analisis-pill-filter" data-status-filter="critico">Críticos</button>
+          <button type="button" class="analisis-pill-filter" data-status-filter="alerta">Alerta</button>
+          <button type="button" class="analisis-pill-filter" data-status-filter="optimo">Óptimos</button>
+        </div>
+      </div>
+
+      <div class="lf-table-wrap">
+        <table class="lf-table">
+          <thead>
+            <tr>
+              <th scope="col">SKU y Referencia</th>
+              <th scope="col">Ubicación</th>
+              <th scope="col">Stock / Mín.</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="analisis-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Backdrop táctil para CUI en Tablet/Mobile -->
+  <div id="analisis-cui-backdrop" class="analisis-cui-backdrop" hidden></div>
+
+  <!-- Columna CUI (30% fija en Desktop; drawer modal deslizable en Tablet/Mobile) -->
+  <aside id="analisis-cui-column" class="analisis-cui-col" aria-label="Panel del Asistente IA">
+    <div class="analisis-cui-mobile-bar">
+      <span class="text-xs font-semibold" style="color: var(--ai-ink);">Asistente Multimodal · Sincronizado</span>
+      <button type="button" id="analisis-close-cui-btn" class="lf-btn lf-btn-ghost text-xs"
+              style="padding: 0.3rem 0.55rem;" aria-label="Cerrar asistente IA">
+        <span id="analisis-cui-close-icon" aria-hidden="true"></span>
+        <span>Cerrar</span>
+      </button>
+    </div>
+    <div id="analisis-cui-mount" class="analisis-cui-mount"></div>
+  </aside>
+</section>

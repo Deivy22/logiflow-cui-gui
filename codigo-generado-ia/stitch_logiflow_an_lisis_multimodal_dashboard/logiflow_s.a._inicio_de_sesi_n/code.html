@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogiFlow S.A. - Inicio de Sesión</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F5F3FF',
+              100: '#EDE9FE',
+              200: '#DDD6FE',
+              300: '#C4B5FD',
+              400: '#A78BFA',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+              800: '#5B21B6',
+              900: '#4C1D95',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] flex flex-col justify-between text-[#1E293B] antialiased selection:bg-[#DDD6FE] selection:text-[#7C3AED]">
+
+  <!-- Header sutil con indicador de estado del sistema -->
+  <header class="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-[#7C3AED] flex items-center justify-center text-white shadow-sm shadow-purple-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+        </svg>
+      </div>
+      <div>
+        <span class="font-bold tracking-tight text-base text-[#1E293B]">LogiFlow</span>
+        <span class="text-[10px] tracking-wider font-semibold text-[#7C3AED] uppercase ml-1 px-1.5 py-0.5 rounded bg-[#DDD6FE]/40">Intelligence</span>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] shadow-xs text-xs font-medium text-[#64748B]">
+        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+        <span>Red Operacional Activa</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal centrado: Máxima claridad visual y cero fatiga -->
+  <main class="flex-1 flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-[460px] mx-auto">
+      
+      <!-- Tarjeta Principal de Autenticación -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] p-8 sm:p-10 transition-all">
+        
+        <!-- Identidad y Encabezado de la Tarjeta -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#DDD6FE]/50 text-[#7C3AED] mb-3.5 border border-[#DDD6FE]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">LogiFlow S.A.</h1>
+          <p class="text-sm text-[#64748B] mt-1 font-medium">Gestión Logística Inteligente</p>
+        </div>
+
+        <form onsubmit="event.preventDefault();" class="space-y-6">
+          
+          <!-- Selector de Perfil Rápido -->
+          <div>
+            <label class="block text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2.5">
+              Seleccionar perfil de acceso
+            </label>
+            <div class="grid grid-cols-2 gap-3" id="profileSelector">
+              <!-- Opción 1: Gerente de Operaciones (Seleccionada) -->
+              <button type="button" 
+                      id="roleManager"
+                      class="relative flex flex-col items-start p-3.5 rounded-xl border-2 border-[#7C3AED] bg-[#DDD6FE]/25 text-left transition-all group focus:outline-none">
+                <div class="flex items-center justify-between w-full mb-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-white text-[#7C3AED] flex items-center justify-center shadow-xs border border-[#DDD6FE]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                  </div>
+                  <span class="w-4 h-4 rounded-full bg-[#7C3AED] flex items-center justify-center text-white text-[10px]">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="text-xs font-bold text-[#1E293B] block leading-tight">Gerente de Operaciones</span>
+                <span class="text-[11px] text-[#64748B] mt-0.5">Control multimodal & analítica</span>
+              </button>
+
+              <!-- Opción 2: Supervisor de Bodega -->
+              <button type="button" 
+                      id="roleSupervisor"
+                      class="relative flex flex-col items-start p-3.5 rounded-xl border border-[#E2E8F0] bg-white text-left hover:border-slate-300 hover:bg-slate-50/60 transition-all group focus:outline-none">
+                <div class="flex items-center justify-between w-full mb-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#F8FAFC] text-[#64748B] flex items-center justify-center border border-[#E2E8F0] group-hover:text-[#1E293B]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                  </div>
+                  <span class="w-4 h-4 rounded-full border border-slate-300"></span>
+                </div>
+                <span class="text-xs font-semibold text-[#1E293B] block leading-tight">Supervisor de Bodega</span>
+                <span class="text-[11px] text-[#64748B] mt-0.5">Entradas, salidas & stock</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Campos de Entrada -->
+          <div class="space-y-4">
+            <!-- Correo Corporativo -->
+            <div>
+              <label for="email" class="block text-xs font-semibold text-[#1E293B] mb-1.5">
+                Correo corporativo
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#94A3B8]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <input type="email" 
+                       id="email" 
+                       value="operaciones@logiflow.com"
+                       placeholder="usuario@logiflow.com" 
+                       class="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#1E293B] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] transition-all font-medium">
+              </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="password" class="block text-xs font-semibold text-[#1E293B]">
+                  Contraseña
+                </label>
+                <a href="#" class="text-xs font-medium text-[#7C3AED] hover:underline">
+                  ¿Olvidaste tu contraseña?
+                </a>
+              </div>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#94A3B8]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                  </svg>
+                </div>
+                <input type="password" 
+                       id="password" 
+                       value="••••••••••••"
+                       placeholder="••••••••••••" 
+                       class="w-full pl-10 pr-10 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#1E293B] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20 focus:border-[#7C3AED] transition-all font-medium tracking-wide">
+                <button type="button" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#94A3B8] hover:text-[#64748B]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón Principal de Envío -->
+          <div class="pt-1 space-y-4">
+            <button type="submit" 
+                    class="w-full py-3 px-4 bg-[#7C3AED] hover:bg-[#6D28D9] active:bg-[#5B21B6] text-white text-sm font-semibold rounded-xl shadow-md shadow-[#7C3AED]/20 transition-all flex items-center justify-center gap-2 group cursor-pointer">
+              <span>Ingresar al sistema</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+
+            <!-- Acceso Rápido Demo & Alternativa -->
+            <div class="text-center">
+              <button type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7C3AED] hover:text-[#6D28D9] transition-colors py-1 px-2.5 rounded-lg hover:bg-[#DDD6FE]/20">
+                <svg class="w-3.5 h-3.5 text-[#7C3AED]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <span>Acceso rápido modo demo guiado</span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- Pie de página de seguridad y conformidad técnica -->
+      <div class="mt-8 text-center text-xs text-[#94A3B8] flex items-center justify-center gap-4">
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          Conexión segura SSL/TLS 256-bit
+        </span>
+        <span>•</span>
+        <span>LogiFlow Platform v3.4</span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer general mínimo -->
+  <footer class="w-full max-w-7xl mx-auto px-6 py-4 flex items-center justify-between text-xs text-[#94A3B8]">
+    <p>© 2025 LogiFlow S.A. Todos los derechos reservados.</p>
+    <div class="flex items-center gap-4">
+      <a href="#" class="hover:text-[#64748B] transition-colors">Políticas de Seguridad</a>
+      <a href="#" class="hover:text-[#64748B] transition-colors">Términos de Servicio</a>
+      <a href="#" class="hover:text-[#64748B] transition-colors">Centro de Soporte</a>
+    </div>
+  </footer>
+
+</body>
+</html>

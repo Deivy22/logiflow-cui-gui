@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Vista: Acceso / Selección de Rol (Pantalla 1)
+   Diseño pastel minimalista de baja carga cognitiva
+   ========================================================================== */
+
+.acceso-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(circle at 14% 18%, var(--accent-bg) 0%, transparent 42%),
+    radial-gradient(circle at 86% 82%, var(--ai-bg) 0%, transparent 45%),
+    var(--bg-canvas);
+}
+
+.acceso-container {
+  width: 100%;
+  max-width: 60rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.acceso-header {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.acceso-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 1.15rem;
+}
+
+.acceso-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+}
+
+.acceso-brand-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.acceso-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.acceso-subtitle {
+  margin: 0.75rem 0 0;
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+}
+
+.acceso-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.acceso-role-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-calm),
+    border-color var(--duration-fast) var(--ease-calm),
+    box-shadow var(--duration-fast) var(--ease-calm);
+}
+
+.acceso-role-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.acceso-role-card.is-current-role {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-bg), var(--shadow-sm);
+}
+
+.acceso-role-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.acceso-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.acceso-avatar-gerente {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.acceso-avatar-supervisor {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-ink);
+}
+
+.acceso-role-title {
+  margin: 0.4rem 0 0.1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.acceso-role-person {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.acceso-role-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.acceso-role-features {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.acceso-role-features li::marker {
+  color: var(--accent-solid);
+}
+
+.acceso-role-footer {
+  margin-top: 0.35rem;
+}
+
+.acceso-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.acceso-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.acceso-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .acceso-page {
+    padding: 1.25rem 0.9rem;
+    align-items: flex-start;
+  }
+
+  .acceso-roles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acceso-role-card {
+    padding: 1.2rem;
+  }
+}
